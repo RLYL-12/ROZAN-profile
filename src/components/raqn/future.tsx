@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion } from "framer-motion";
-import { Smartphone, Rocket, Puzzle, GitBranch, ArrowLeft } from "lucide-react";
+import { Smartphone, Rocket, Puzzle, GitBranch, CheckCircle2 } from "lucide-react";
 
 const ROADMAP = [
   {
@@ -11,6 +11,9 @@ const ROADMAP = [
     desc: "النظام مبني بهندسة تسمح بإضافة وتخصيص وحدات جديدة لتواكب نمو مؤسستك دون إعادة بناء.",
     icon: Puzzle,
     status: "live",
+    accent: "from-brand to-emerald",
+    bg: "bg-brand-soft",
+    text: "text-brand-deep",
   },
   {
     phase: "المرحلة القادمة",
@@ -18,6 +21,9 @@ const ROADMAP = [
     desc: "تطبيقات iOS و Android للمستفيدين والموظفين لتسهيل إنجاز الأعمال ومتابعة الطلبات من أي مكان.",
     icon: Smartphone,
     status: "next",
+    accent: "from-gold to-amber",
+    bg: "bg-gold-soft",
+    text: "text-accent-foreground",
   },
   {
     phase: "خطة مستقبلية",
@@ -25,13 +31,23 @@ const ROADMAP = [
     desc: "تحليل تنبؤي للبيانات واقتراحات ذكية لمتخذي القرار، مع مساعد محادثي للاستعلامات السريعة.",
     icon: GitBranch,
     status: "future",
+    accent: "from-violet to-rose",
+    bg: "bg-violet-soft",
+    text: "text-violet",
   },
 ];
 
 export function Future() {
   return (
-    <section id="future" className="relative py-20 lg:py-28 bg-background">
-      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="future"
+      className="relative py-20 lg:py-28 bg-gradient-to-bl from-cream via-background to-violet-soft/30 overflow-hidden"
+    >
+      {/* Decorative shapes */}
+      <div className="absolute top-1/4 -right-20 h-72 w-72 rounded-full bg-violet/15 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 -left-20 h-72 w-72 rounded-full bg-gold/15 blur-3xl pointer-events-none" />
+
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
         <div className="grid lg:grid-cols-12 gap-12 items-center">
           {/* Text side */}
           <div className="lg:col-span-5 text-right">
@@ -40,7 +56,7 @@ export function Future() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold-soft border border-gold/20 text-[13px] font-medium text-accent-foreground"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gradient-to-l from-violet-soft to-gold-soft border border-violet/20 text-[13px] font-medium text-violet"
             >
               <Rocket className="h-4 w-4" />
               التطبيقات وتطوير المستقبل
@@ -54,7 +70,9 @@ export function Future() {
               className="mt-5 font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-ink leading-tight text-balance"
             >
               في روزان،{" "}
-              <span className="text-brand">التطور لا يتوقف</span>
+              <span className="bg-gradient-to-l from-violet via-rose to-gold bg-clip-text text-transparent">
+                التطور لا يتوقف
+              </span>
             </motion.h2>
 
             <motion.p
@@ -76,32 +94,35 @@ export function Future() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.16 }}
-              className="mt-8 inline-flex items-center gap-3 rounded-2xl border border-border bg-brand-soft/40 px-5 py-3"
+              className="mt-8 grid grid-cols-3 gap-3"
             >
-              <div className="flex -space-x-2 -space-x-reverse">
-                <div className="h-9 w-9 rounded-xl bg-brand text-white flex items-center justify-center text-lg">
-                  📱
+              {[
+                { icon: "📱", label: "iOS", bg: "from-brand to-emerald" },
+                { icon: "🤖", label: "Android", bg: "from-gold to-amber" },
+                { icon: "💻", label: "Web", bg: "from-violet to-rose" },
+              ].map((p) => (
+                <div
+                  key={p.label}
+                  className="rounded-2xl border border-border bg-card p-4 text-center"
+                >
+                  <div
+                    className={`h-10 w-10 mx-auto rounded-xl bg-gradient-to-br ${p.bg} flex items-center justify-center text-lg mb-2`}
+                  >
+                    {p.icon}
+                  </div>
+                  <div className="font-display text-xs font-bold text-ink">
+                    {p.label}
+                  </div>
                 </div>
-                <div className="h-9 w-9 rounded-xl bg-gold text-white flex items-center justify-center text-lg">
-                  🤖
-                </div>
-              </div>
-              <div className="text-right">
-                <div className="font-display text-sm font-bold text-ink">
-                  iOS · Android · Web
-                </div>
-                <div className="text-xs text-muted-foreground">
-                  تجربة موحّدة على كل الأجهزة
-                </div>
-              </div>
+              ))}
             </motion.div>
           </div>
 
           {/* Roadmap timeline */}
           <div className="lg:col-span-7">
             <div className="relative">
-              {/* Vertical line */}
-              <div className="absolute right-5 top-4 bottom-4 w-px bg-gradient-to-b from-brand via-gold to-brand/30" />
+              {/* Vertical gradient line */}
+              <div className="absolute right-5 top-4 bottom-4 w-1 rounded-full bg-gradient-to-b from-brand via-gold to-violet" />
 
               <div className="space-y-5">
                 {ROADMAP.map((r, i) => (
@@ -115,33 +136,33 @@ export function Future() {
                   >
                     {/* Node */}
                     <div
-                      className={`absolute right-0 top-1 h-11 w-11 rounded-2xl flex items-center justify-center border-2 ${
+                      className={`absolute right-0 top-1 h-11 w-11 rounded-2xl flex items-center justify-center border-2 shadow-lg ${
                         r.status === "live"
-                          ? "bg-brand border-brand text-white shadow-brand"
+                          ? `bg-gradient-to-br ${r.accent} border-white text-white shadow-brand`
                           : r.status === "next"
-                          ? "bg-gold-soft border-gold text-accent-foreground"
-                          : "bg-background border-border text-muted-foreground"
+                          ? `bg-gradient-to-br ${r.accent} border-white text-white shadow-gold`
+                          : `bg-gradient-to-br ${r.accent} border-white text-white`
                       }`}
                     >
                       <r.icon className="h-5 w-5" />
                     </div>
 
                     <div
-                      className={`rounded-3xl border p-6 ${
+                      className={`rounded-3xl border-2 p-6 overflow-hidden relative ${
                         r.status === "live"
-                          ? "border-brand/30 bg-brand-soft/30 shadow-brand"
-                          : "border-border bg-card"
+                          ? "border-brand/40 bg-brand-soft/30 shadow-brand"
+                          : r.status === "next"
+                          ? "border-gold/40 bg-gold-soft/30"
+                          : "border-violet/30 bg-violet-soft/20"
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-3 mb-2 flex-wrap">
+                      <div
+                        className={`absolute -top-10 -left-10 h-32 w-32 rounded-full bg-gradient-to-br ${r.accent} opacity-10 blur-2xl`}
+                      />
+
+                      <div className="flex items-center justify-between gap-3 mb-2 flex-wrap relative">
                         <span
-                          className={`text-[11px] font-bold px-2.5 py-1 rounded-full ${
-                            r.status === "live"
-                              ? "bg-brand text-white"
-                              : r.status === "next"
-                              ? "bg-gold text-white"
-                              : "bg-muted text-muted-foreground"
-                          }`}
+                          className={`text-[11px] font-bold px-2.5 py-1 rounded-full bg-gradient-to-l ${r.accent} text-white`}
                         >
                           {r.phase}
                         </span>
@@ -154,11 +175,17 @@ export function Future() {
                             متاح للعملاء
                           </span>
                         )}
+                        {r.status === "next" && (
+                          <span className="inline-flex items-center gap-1.5 text-xs text-accent-foreground font-medium">
+                            <CheckCircle2 className="h-3.5 w-3.5" />
+                            قيد التطوير
+                          </span>
+                        )}
                       </div>
-                      <h3 className="font-display text-xl font-bold text-ink mb-2">
+                      <h3 className="font-display text-xl font-bold text-ink mb-2 relative">
                         {r.title}
                       </h3>
-                      <p className="text-sm text-muted-foreground leading-relaxed text-pretty">
+                      <p className="text-sm text-muted-foreground leading-relaxed text-pretty relative">
                         {r.desc}
                       </p>
                     </div>

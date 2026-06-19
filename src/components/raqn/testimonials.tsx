@@ -13,6 +13,11 @@ const TESTIMONIALS = [
     role: "مدير تنفيذي · جمعية تنموية",
     avatar: "/raqn/RAQN-Black.png",
     rating: 5,
+    accent: "from-brand to-emerald",
+    bg: "from-brand-soft/40 to-emerald-soft/40",
+    border: "border-brand/30",
+    glow: "bg-brand/30",
+    quoteColor: "text-brand",
   },
   {
     quote:
@@ -21,6 +26,11 @@ const TESTIMONIALS = [
     role: "مديرة موارد بشرية · مؤسسة وقفية",
     avatar: "/raqn/RAQN-Black.png",
     rating: 5,
+    accent: "from-gold to-amber",
+    bg: "from-gold-soft/50 to-amber-soft/40",
+    border: "border-gold/40",
+    glow: "bg-gold/30",
+    quoteColor: "text-gold",
   },
   {
     quote:
@@ -29,6 +39,11 @@ const TESTIMONIALS = [
     role: "مدير مالي · جمعية خيرية",
     avatar: "/raqn/RAQN-Black.png",
     rating: 5,
+    accent: "from-rose to-violet",
+    bg: "from-rose-soft/40 to-violet-soft/40",
+    border: "border-rose/30",
+    glow: "bg-rose/30",
+    quoteColor: "text-rose",
   },
 ];
 
@@ -36,11 +51,25 @@ export function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="relative py-20 lg:py-28 bg-ink text-white overflow-hidden"
+      className="relative py-20 lg:py-28 bg-gradient-to-br from-ink via-brand-deep to-ink text-white overflow-hidden"
     >
       {/* Decorative blobs */}
-      <div className="absolute -top-32 left-1/4 h-80 w-80 rounded-full bg-brand/25 blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 h-80 w-80 rounded-full bg-gold/15 blur-3xl pointer-events-none" />
+      <div className="absolute -top-32 left-1/4 h-80 w-80 rounded-full bg-brand/30 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 h-80 w-80 rounded-full bg-gold/20 blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-0 h-72 w-72 rounded-full bg-rose/20 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 right-0 h-60 w-60 rounded-full bg-violet/20 blur-3xl pointer-events-none" />
+
+      {/* Grid overlay */}
+      <div className="absolute inset-0 opacity-[0.06] pointer-events-none">
+        <div
+          className="absolute inset-0"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)",
+            backgroundSize: "60px 60px",
+          }}
+        />
+      </div>
 
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
         {/* Heading */}
@@ -62,7 +91,10 @@ export function Testimonials() {
             transition={{ duration: 0.5, delay: 0.05 }}
             className="mt-5 font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-balance"
           >
-            آراء من يعيشون التجربة يومياً
+            آراء من يعيشون{" "}
+            <span className="bg-gradient-to-l from-gold via-amber to-rose bg-clip-text text-transparent">
+              التجربة يومياً
+            </span>
           </motion.h2>
 
           <motion.p
@@ -85,13 +117,24 @@ export function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className={`relative rounded-3xl border border-white/10 bg-white/[0.05] backdrop-blur p-7 hover:bg-white/[0.08] transition-colors ${
+              className={`group relative rounded-3xl border border-white/10 bg-gradient-to-br ${t.bg} backdrop-blur p-7 hover:bg-white/[0.1] transition-all overflow-hidden ${
                 i === 1 ? "lg:-translate-y-4" : ""
               }`}
             >
-              <Quote className="absolute top-6 left-6 h-10 w-10 text-gold/30" />
+              {/* Gradient top stripe */}
+              <div
+                className={`absolute inset-x-0 top-0 h-1.5 bg-gradient-to-l ${t.accent}`}
+              />
+              {/* Glow orb */}
+              <div
+                className={`absolute -top-16 -left-16 h-40 w-40 rounded-full ${t.glow} blur-3xl opacity-50 group-hover:opacity-100 transition-opacity`}
+              />
 
-              <div className="flex items-center gap-1 mb-5">
+              <Quote
+                className={`absolute top-6 left-6 h-12 w-12 ${t.quoteColor} opacity-30`}
+              />
+
+              <div className="flex items-center gap-1 mb-5 relative">
                 {Array.from({ length: t.rating }).map((_, k) => (
                   <Star
                     key={k}
@@ -100,12 +143,16 @@ export function Testimonials() {
                 ))}
               </div>
 
-              <blockquote className="font-serif-text text-lg leading-relaxed text-white/90 text-pretty relative z-10">
+              <blockquote className="font-serif-text text-lg leading-relaxed text-white/95 text-pretty relative z-10">
                 «{t.quote}»
               </blockquote>
 
-              <figcaption className="mt-7 pt-6 border-t border-white/10 flex items-center gap-3">
-                <div className="relative h-12 w-12 rounded-2xl bg-brand overflow-hidden shrink-0">
+              <figcaption
+                className={`mt-7 pt-6 border-t border-white/15 flex items-center gap-3 relative`}
+              >
+                <div
+                  className={`relative h-12 w-12 rounded-2xl bg-gradient-to-br ${t.accent} overflow-hidden shrink-0 shadow-md p-1.5`}
+                >
                   <Image
                     src={t.avatar}
                     alt={t.name}

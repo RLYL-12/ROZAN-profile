@@ -182,6 +182,18 @@
   --color-gold-soft: var(--gold-soft);
   --color-cream: var(--cream);
   --color-ink: var(--ink);
+  --color-rose: var(--rose);
+  --color-rose-soft: var(--rose-soft);
+  --color-sky: var(--sky);
+  --color-sky-soft: var(--sky-soft);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-emerald: var(--emerald);
+  --color-emerald-soft: var(--emerald-soft);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -199,6 +211,20 @@
   --gold-soft: oklch(0.95 0.06 85);       /* pale gold cream */
   --cream: oklch(0.985 0.012 90);         /* off-white cream */
   --ink: oklch(0.18 0.02 200);            /* deep ink */
+
+  /* Tertiary accent palette — used by module cards & feature highlights */
+  --rose: oklch(0.65 0.18 18);            /* coral rose */
+  --rose-soft: oklch(0.95 0.04 18);
+  --sky: oklch(0.62 0.13 230);            /* ocean blue (not indigo) */
+  --sky-soft: oklch(0.95 0.03 230);
+  --violet: oklch(0.6 0.16 295);          /* deep violet */
+  --violet-soft: oklch(0.95 0.04 295);
+  --amber: oklch(0.72 0.15 65);           /* sunny amber */
+  --amber-soft: oklch(0.95 0.06 65);
+  --teal: oklch(0.6 0.11 195);            /* cool teal */
+  --teal-soft: oklch(0.94 0.03 195);
+  --emerald: oklch(0.6 0.13 160);         /* fresh emerald */
+  --emerald-soft: oklch(0.94 0.04 160);
 
   --background: oklch(0.99 0.005 90);
   --foreground: var(--ink);
@@ -220,9 +246,9 @@
   --ring: var(--brand);
   --chart-1: var(--brand);
   --chart-2: var(--gold);
-  --chart-3: oklch(0.55 0.10 200);
-  --chart-4: oklch(0.7 0.12 40);
-  --chart-5: oklch(0.65 0.13 310);
+  --chart-3: var(--teal);
+  --chart-4: var(--amber);
+  --chart-5: var(--rose);
   --sidebar: oklch(0.985 0.005 90);
   --sidebar-foreground: var(--ink);
   --sidebar-primary: var(--brand);

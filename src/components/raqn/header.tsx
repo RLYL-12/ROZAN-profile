@@ -35,11 +35,13 @@ export function Header() {
           : "bg-transparent"
       }`}
     >
+      {/* Colorful top accent line */}
+      <div className="h-0.5 bg-gradient-to-l from-brand via-gold via-rose to-violet" />
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between gap-4">
           {/* Logo */}
           <Link href="#" className="flex items-center gap-3 group">
-            <div className="relative h-11 w-11 rounded-2xl bg-brand overflow-hidden shadow-brand transition-transform group-hover:scale-105">
+            <div className="relative h-11 w-11 rounded-2xl bg-gradient-to-br from-brand to-brand-deep overflow-hidden shadow-brand transition-transform group-hover:scale-105">
               <Image
                 src="/raqn/RAQN-White.png"
                 alt="RAQN"
@@ -53,7 +55,7 @@ export function Header() {
               <span className="font-display text-xl font-bold text-ink">
                 روزان
               </span>
-              <span className="text-[10px] tracking-widest text-muted-foreground font-medium">
+              <span className="text-[10px] tracking-widest text-gold font-bold">
                 ROZAN · BY TEAM RAQN
               </span>
             </div>

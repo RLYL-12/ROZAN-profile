@@ -35,15 +35,18 @@ const LINKS = {
 };
 
 const SOCIAL = [
-  { icon: Linkedin, href: "#", label: "LinkedIn" },
-  { icon: Twitter, href: "#", label: "X" },
-  { icon: Instagram, href: "#", label: "Instagram" },
-  { icon: Youtube, href: "#", label: "YouTube" },
+  { icon: Linkedin, href: "#", label: "LinkedIn", c: "from-brand to-emerald" },
+  { icon: Twitter, href: "#", label: "X", c: "from-teal to-sky" },
+  { icon: Instagram, href: "#", label: "Instagram", c: "from-rose to-violet" },
+  { icon: Youtube, href: "#", label: "YouTube", c: "from-gold to-amber" },
 ];
 
 export function Footer() {
   return (
     <footer className="relative bg-ink text-white pt-20 pb-10 mt-auto overflow-hidden">
+      {/* Colorful top stripe */}
+      <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-l from-brand via-gold via-rose to-violet" />
+
       <div className="absolute inset-0 opacity-[0.06] pointer-events-none">
         <div
           className="absolute inset-0"
@@ -55,13 +58,14 @@ export function Footer() {
         />
       </div>
       <div className="absolute -top-40 right-1/3 h-72 w-72 rounded-full bg-brand/20 blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-20 left-1/3 h-72 w-72 rounded-full bg-gold/15 blur-3xl pointer-events-none" />
 
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative">
         <div className="grid lg:grid-cols-12 gap-12">
           {/* Brand column */}
           <div className="lg:col-span-4">
             <Link href="#" className="flex items-center gap-3">
-              <div className="relative h-12 w-12 rounded-2xl bg-brand overflow-hidden shadow-brand">
+              <div className="relative h-12 w-12 rounded-2xl bg-gradient-to-br from-brand to-brand-deep overflow-hidden shadow-brand">
                 <Image
                   src="/raqn/RAQN-White.png"
                   alt="RAQN"
@@ -72,7 +76,7 @@ export function Footer() {
               </div>
               <div className="flex flex-col leading-tight">
                 <span className="font-display text-2xl font-bold">روزان</span>
-                <span className="text-[10px] tracking-widest text-white/60 font-medium">
+                <span className="text-[10px] tracking-widest text-gold font-medium">
                   ROZAN · BY TEAM RAQN
                 </span>
               </div>
@@ -84,17 +88,23 @@ export function Footer() {
             </p>
 
             <div className="mt-6 space-y-3">
-              <div className="flex items-center gap-3 text-sm text-white/75">
-                <Mail className="h-4 w-4 text-gold shrink-0" />
-                <span dir="ltr">info@rozan.com</span>
+              <div className="flex items-center gap-3 text-sm text-white/75 rounded-xl bg-white/[0.04] border border-white/8 px-4 py-2.5">
+                <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-brand to-emerald flex items-center justify-center shrink-0">
+                  <Mail className="h-4 w-4 text-white" />
+                </div>
+                <span dir="ltr" className="font-medium">info@rozan.com</span>
               </div>
-              <div className="flex items-center gap-3 text-sm text-white/75">
-                <Phone className="h-4 w-4 text-gold shrink-0" />
-                <span dir="ltr">+966 5X XXX XXXX</span>
+              <div className="flex items-center gap-3 text-sm text-white/75 rounded-xl bg-white/[0.04] border border-white/8 px-4 py-2.5">
+                <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-gold to-amber flex items-center justify-center shrink-0">
+                  <Phone className="h-4 w-4 text-white" />
+                </div>
+                <span dir="ltr" className="font-medium">+966 5X XXX XXXX</span>
               </div>
-              <div className="flex items-center gap-3 text-sm text-white/75">
-                <MapPin className="h-4 w-4 text-gold shrink-0" />
-                <span>الرياض · المملكة العربية السعودية</span>
+              <div className="flex items-center gap-3 text-sm text-white/75 rounded-xl bg-white/[0.04] border border-white/8 px-4 py-2.5">
+                <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-rose to-violet flex items-center justify-center shrink-0">
+                  <MapPin className="h-4 w-4 text-white" />
+                </div>
+                <span className="font-medium">الرياض · المملكة العربية السعودية</span>
               </div>
             </div>
 
@@ -104,9 +114,9 @@ export function Footer() {
                   key={s.label}
                   href={s.href}
                   aria-label={s.label}
-                  className="h-10 w-10 rounded-xl bg-white/8 hover:bg-brand flex items-center justify-center transition-colors"
+                  className={`h-10 w-10 rounded-xl bg-gradient-to-br ${s.c} hover:scale-110 transition-transform flex items-center justify-center shadow-md`}
                 >
-                  <s.icon className="h-4 w-4" />
+                  <s.icon className="h-4 w-4 text-white" />
                 </a>
               ))}
             </div>
@@ -115,7 +125,7 @@ export function Footer() {
           {/* Link columns */}
           {Object.entries(LINKS).map(([title, items]) => (
             <div key={title} className="lg:col-span-2">
-              <h4 className="font-display text-base font-bold mb-4 text-white">
+              <h4 className="font-display text-base font-bold mb-4 text-gold">
                 {title}
               </h4>
               <ul className="space-y-3">
@@ -123,7 +133,7 @@ export function Footer() {
                   <li key={item.label}>
                     <Link
                       href={item.href}
-                      className="text-sm text-white/65 hover:text-gold transition-colors"
+                      className="text-sm text-white/65 hover:text-white hover:translate-x-1 inline-block transition-all"
                     >
                       {item.label}
                     </Link>
@@ -135,7 +145,7 @@ export function Footer() {
 
           {/* CTA column */}
           <div className="lg:col-span-2">
-            <h4 className="font-display text-base font-bold mb-4 text-white">
+            <h4 className="font-display text-base font-bold mb-4 text-gold">
               ابدأ الآن
             </h4>
             <p className="text-sm text-white/65 leading-relaxed mb-4">
@@ -143,10 +153,26 @@ export function Footer() {
             </p>
             <Link
               href="#contact"
-              className="inline-flex items-center justify-center h-11 px-5 rounded-xl bg-gold text-ink font-bold text-sm hover:bg-gold/90 transition-colors"
+              className="inline-flex items-center justify-center h-11 px-5 rounded-xl bg-gradient-to-l from-gold to-amber text-ink font-bold text-sm hover:scale-105 transition-transform shadow-gold"
             >
               اطلب عرضاً
             </Link>
+
+            {/* Mini badges */}
+            <div className="mt-6 space-y-2">
+              <div className="flex items-center gap-2 text-xs text-white/65">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand" />
+                موثّق von الهيئة العامة للأوقاف
+              </div>
+              <div className="flex items-center gap-2 text-xs text-white/65">
+                <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+                معتمد von وزارة الموارد البشرية
+              </div>
+              <div className="flex items-center gap-2 text-xs text-white/65">
+                <span className="h-1.5 w-1.5 rounded-full bg-rose" />
+                ISO 27001 — أمان المعلومات
+              </div>
+            </div>
           </div>
         </div>
 
@@ -155,7 +181,10 @@ export function Footer() {
           <p className="text-xs text-white/55 text-center sm:text-right">
             © {new Date().getFullYear()} نظام روزان — جميع الحقوق محفوظة. صُمّم
             بكل اعتزاز بواسطة{" "}
-            <span className="text-gold font-bold">TEAM RAQN</span>.
+            <span className="bg-gradient-to-l from-gold to-rose bg-clip-text text-transparent font-bold">
+              TEAM RAQN
+            </span>
+            .
           </p>
           <div className="flex items-center gap-5 text-xs text-white/55">
             <Link href="#" className="hover:text-white transition-colors">

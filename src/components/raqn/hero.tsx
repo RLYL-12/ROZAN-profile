@@ -24,11 +24,19 @@ const floatingStats = [
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-cream via-background to-background">
-      {/* Decorative backgrounds */}
-      <div className="absolute inset-0 bg-grid opacity-50 pointer-events-none" />
-      <div className="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-brand/10 blur-3xl pointer-events-none" />
-      <div className="absolute top-40 -right-40 h-[28rem] w-[28rem] rounded-full bg-gold/15 blur-3xl pointer-events-none" />
+    <section className="relative overflow-hidden bg-gradient-to-br from-brand-soft via-cream to-gold-soft">
+      {/* Decorative backgrounds — colorful blobs */}
+      <div className="absolute inset-0 bg-grid opacity-40 pointer-events-none" />
+      <div className="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-brand/25 blur-3xl pointer-events-none animate-pulse" />
+      <div className="absolute top-40 -right-40 h-[28rem] w-[28rem] rounded-full bg-gold/30 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 left-1/3 h-72 w-72 rounded-full bg-rose/15 blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 right-1/4 h-60 w-60 rounded-full bg-teal/15 blur-3xl pointer-events-none" />
+
+      {/* Floating colorful shapes */}
+      <div className="absolute top-32 left-10 h-3 w-3 rounded-full bg-gold opacity-70 hidden lg:block" />
+      <div className="absolute top-1/2 left-20 h-2 w-2 rounded-full bg-rose opacity-60 hidden lg:block" />
+      <div className="absolute top-1/3 right-10 h-4 w-4 rounded-sm bg-teal/60 rotate-12 hidden lg:block" />
+      <div className="absolute bottom-40 left-1/4 h-2.5 w-2.5 rounded-full bg-violet opacity-50 hidden lg:block" />
 
       <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 pb-20 lg:pt-20 lg:pb-32 relative">
         <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
@@ -100,20 +108,28 @@ export function Hero() {
               transition={{ duration: 0.6, delay: 0.28 }}
               className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3"
             >
-              {floatingStats.map((s, i) => (
-                <div
-                  key={i}
-                  className="rounded-2xl border border-border bg-card/70 backdrop-blur px-4 py-3 text-right"
-                >
-                  <s.icon className="h-5 w-5 text-brand mb-2" />
-                  <div className="font-display text-xl font-bold text-ink">
-                    {s.value}
+              {floatingStats.map((s, i) => {
+                const colors = [
+                  "bg-brand-soft text-brand-deep",
+                  "bg-gold-soft text-accent-foreground",
+                  "bg-rose-soft text-rose",
+                  "bg-teal-soft text-teal",
+                ];
+                return (
+                  <div
+                    key={i}
+                    className={`rounded-2xl border border-border/60 ${colors[i]} backdrop-blur px-4 py-3 text-right`}
+                  >
+                    <s.icon className="h-5 w-5 mb-2" />
+                    <div className="font-display text-xl font-bold">
+                      {s.value}
+                    </div>
+                    <div className="text-xs opacity-80 mt-0.5">
+                      {s.label}
+                    </div>
                   </div>
-                  <div className="text-xs text-muted-foreground mt-0.5">
-                    {s.label}
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </motion.div>
           </div>
 
@@ -170,22 +186,22 @@ export function Hero() {
                 {/* KPI cards */}
                 <div className="grid grid-cols-2 gap-2 mb-3">
                   {[
-                    { label: "مشاريع نشطة", value: "18", trend: "+4" },
-                    { label: "مستفيدون", value: "1,247", trend: "+86" },
-                    { label: "موظفون", value: "64", trend: "+2" },
-                    { label: "كفالة نشطة", value: "312", trend: "+12" },
+                    { label: "مشاريع نشطة", value: "18", trend: "+4", color: "bg-brand-soft text-brand-deep" },
+                    { label: "مستفيدون", value: "1,247", trend: "+86", color: "bg-gold-soft text-accent-foreground" },
+                    { label: "موظفون", value: "64", trend: "+2", color: "bg-rose-soft text-rose" },
+                    { label: "كفالة نشطة", value: "312", trend: "+12", color: "bg-teal-soft text-teal" },
                   ].map((k, i) => (
                     <div
                       key={i}
-                      className="rounded-xl bg-background/80 border border-border p-3"
+                      className={`rounded-xl ${k.color} border border-white/40 p-3`}
                     >
-                      <div className="text-[10px] text-muted-foreground">
+                      <div className="text-[10px] opacity-80">
                         {k.label}
                       </div>
-                      <div className="font-display text-lg font-bold text-ink mt-0.5">
+                      <div className="font-display text-lg font-bold mt-0.5">
                         {k.value}
                       </div>
-                      <div className="text-[10px] text-brand font-medium mt-0.5">
+                      <div className="text-[10px] font-medium mt-0.5">
                         ▲ {k.trend}
                       </div>
                     </div>
@@ -204,21 +220,31 @@ export function Hero() {
                   </div>
                   <div className="flex items-end gap-1.5 h-24">
                     {[40, 55, 48, 70, 62, 85, 78, 95, 88, 100, 92, 110].map(
-                      (h, i) => (
-                        <motion.div
-                          key={i}
-                          initial={{ height: 0 }}
-                          animate={{ height: `${h}%` }}
-                          transition={{ duration: 0.7, delay: 0.4 + i * 0.04 }}
-                          className={`flex-1 rounded-t-md ${
-                            i === 11
-                              ? "bg-gold"
-                              : i >= 9
-                              ? "bg-brand-deep"
-                              : "bg-brand/70"
-                          }`}
-                        />
-                      )
+                      (h, i) => {
+                        const colors = [
+                          "bg-teal/70",
+                          "bg-teal/80",
+                          "bg-sky/70",
+                          "bg-sky/80",
+                          "bg-emerald/70",
+                          "bg-emerald/85",
+                          "bg-brand/70",
+                          "bg-brand/85",
+                          "bg-gold/70",
+                          "bg-gold/85",
+                          "bg-amber",
+                          "bg-rose",
+                        ];
+                        return (
+                          <motion.div
+                            key={i}
+                            initial={{ height: 0 }}
+                            animate={{ height: `${h}%` }}
+                            transition={{ duration: 0.7, delay: 0.4 + i * 0.04 }}
+                            className={`flex-1 rounded-t-md ${colors[i]}`}
+                          />
+                        );
+                      }
                     )}
                   </div>
                 </div>
@@ -232,7 +258,8 @@ export function Hero() {
                     {[
                       { c: "bg-brand", t: "تم اعتماد طلب صرف رقم #2048" },
                       { c: "bg-gold", t: "تقرير KPI الجديد متاح" },
-                      { c: "bg-emerald-400", t: "تسجيل دخول موظف جديد" },
+                      { c: "bg-rose", t: "تسجيل دخول موظف جديد" },
+                      { c: "bg-teal", t: "إضافة مستفيد جديد للكفالة" },
                     ].map((row, i) => (
                       <div key={i} className="flex items-center gap-2 text-[11px]">
                         <div className={`h-2 w-2 rounded-full ${row.c}`} />
