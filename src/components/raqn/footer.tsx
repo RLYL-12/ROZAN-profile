@@ -65,18 +65,18 @@ export function Footer() {
           {/* Brand column */}
           <div className="lg:col-span-4">
             <Link href="#" className="flex items-center gap-3">
-              <div className="relative h-12 w-12 rounded-2xl bg-gradient-to-br from-brand to-brand-deep overflow-hidden shadow-brand">
+              <div className="relative h-14 w-14 rounded-2xl bg-white overflow-hidden shadow-brand p-1">
                 <Image
-                  src="/raqn/RAQN-White.png"
-                  alt="RAQN"
+                  src="/raqn/logo-rozan.png"
+                  alt="Rozan"
                   fill
-                  className="object-contain p-2"
-                  sizes="48px"
+                  className="object-contain p-0.5"
+                  sizes="56px"
                 />
               </div>
               <div className="flex flex-col leading-tight">
                 <span className="font-display text-2xl font-bold">روزان</span>
-                <span className="text-[10px] tracking-widest text-gold font-medium">
+                <span className="text-[10px] tracking-widest text-gold font-bold">
                   ROZAN · BY TEAM RAQN
                 </span>
               </div>

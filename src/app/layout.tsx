@@ -20,8 +20,8 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "TEAM RAQN" }],
   icons: {
-    icon: "/raqn/RAQN-Black.png",
-    apple: "/raqn/RAQN-Black.png",
+    icon: "/raqn/logo-rozan.png",
+    apple: "/raqn/logo-rozan.png",
   },
   openGraph: {
     title: "نظام روزان | الإدارة المتكاملة لمؤسستك في مكان واحد",

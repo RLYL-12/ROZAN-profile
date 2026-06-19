@@ -3,7 +3,6 @@
 import * as React from "react";
 import { motion } from "framer-motion";
 import { Quote, Star } from "lucide-react";
-import Image from "next/image";
 
 const TESTIMONIALS = [
   {
@@ -11,7 +10,7 @@ const TESTIMONIALS = [
       "نظام روزان أحدث نقلة نوعية في إدارتنا للموارد والمشاريع، وسرّع من وتيرة اتخاذ القرارات بفضل تقاريره الدقيقة.",
     name: "د. خالد العتيبي",
     role: "مدير تنفيذي · جمعية تنموية",
-    avatar: "/raqn/RAQN-Black.png",
+    initial: "خ",
     rating: 5,
     accent: "from-brand to-emerald",
     bg: "from-brand-soft/40 to-emerald-soft/40",
@@ -24,7 +23,7 @@ const TESTIMONIALS = [
       "تجربة المستخدم في النظام استثنائية، وسهولة الوصول للمعلومة وفرت علينا ساعات من العمل اليومي لكل أعضاء الفريق.",
     name: "أ. مها القحطاني",
     role: "مديرة موارد بشرية · مؤسسة وقفية",
-    avatar: "/raqn/RAQN-Black.png",
+    initial: "م",
     rating: 5,
     accent: "from-gold to-amber",
     bg: "from-gold-soft/50 to-amber-soft/40",
@@ -37,7 +36,7 @@ const TESTIMONIALS = [
       "أخيراً أصبح لدينا صورة موحدة لكل إدارات المؤسسة في شاشة واحدة — الحوكمة لم تعد هدفاً بعيداً بل واقعاً يومياً.",
     name: "أ. عبدالله الشهري",
     role: "مدير مالي · جمعية خيرية",
-    avatar: "/raqn/RAQN-Black.png",
+    initial: "ع",
     rating: 5,
     accent: "from-rose to-violet",
     bg: "from-rose-soft/40 to-violet-soft/40",
@@ -151,15 +150,9 @@ export function Testimonials() {
                 className={`mt-7 pt-6 border-t border-white/15 flex items-center gap-3 relative`}
               >
                 <div
-                  className={`relative h-12 w-12 rounded-2xl bg-gradient-to-br ${t.accent} overflow-hidden shrink-0 shadow-md p-1.5`}
+                  className={`relative h-12 w-12 rounded-2xl bg-gradient-to-br ${t.accent} flex items-center justify-center shrink-0 shadow-md font-display text-2xl font-bold text-white`}
                 >
-                  <Image
-                    src={t.avatar}
-                    alt={t.name}
-                    fill
-                    className="object-contain p-1.5"
-                    sizes="48px"
-                  />
+                  {t.initial}
                 </div>
                 <div>
                   <div className="font-display text-base font-bold">

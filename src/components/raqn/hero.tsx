@@ -159,12 +159,12 @@ export function Hero() {
                 {/* Header row */}
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-2">
-                    <div className="relative h-9 w-9 rounded-xl bg-brand overflow-hidden">
+                    <div className="relative h-9 w-9 rounded-xl bg-white border border-border overflow-hidden p-0.5">
                       <Image
-                        src="/raqn/RAQN-White.png"
-                        alt="RAQN"
+                        src="/raqn/logo-rozan.png"
+                        alt="Rozan"
                         fill
-                        className="object-contain p-1.5"
+                        className="object-contain p-0.5"
                         sizes="36px"
                       />
                     </div>

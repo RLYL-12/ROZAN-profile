@@ -41,13 +41,13 @@ export function Header() {
         <div className="flex h-20 items-center justify-between gap-4">
           {/* Logo */}
           <Link href="#" className="flex items-center gap-3 group">
-            <div className="relative h-11 w-11 rounded-2xl bg-gradient-to-br from-brand to-brand-deep overflow-hidden shadow-brand transition-transform group-hover:scale-105">
+            <div className="relative h-12 w-12 rounded-2xl bg-white border border-border overflow-hidden shadow-brand transition-transform group-hover:scale-105 p-1">
               <Image
-                src="/raqn/RAQN-White.png"
-                alt="RAQN"
+                src="/raqn/logo-rozan.png"
+                alt="Rozan"
                 fill
-                className="object-contain p-2"
-                sizes="44px"
+                className="object-contain p-0.5"
+                sizes="48px"
                 priority
               />
             </div>
